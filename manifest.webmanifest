@@ -1,0 +1,18 @@
+{
+  "name": "Stem Mixer",
+  "short_name": "Stem Mixer",
+  "description": "Practice alongside your favorite tracks. Open a folder of song stems, mute your part and play along.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15161a",
+  "theme_color": "#1b1c20",
+  "icons": [
+    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "brand/png/stem-mixer-app-icon-1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ],
+  "screenshots": [
+    { "src": "brand/png/site-preview-2400x1260.png", "sizes": "2400x1260", "type": "image/png", "form_factor": "wide", "label": "Stem Mixer playing a song" }
+  ]
+}

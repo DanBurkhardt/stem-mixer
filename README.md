@@ -10,7 +10,7 @@ It was built for a cover band that splits songs with StemRoller and wanted somet
 ## Quick start
 
 1. Open `index.html` in a browser (double-click it, or host it anywhere that serves static files).
-2. Press **Open stem folder** and pick a song's folder.
+2. Press **Open Stem Folder** on the start screen (or **Open stem folder** in the top bar) and pick a song's folder.
 3. Mute your part and press Play.
 
 The browser's file dialog may call this an "upload". Nothing is uploaded.
@@ -19,8 +19,8 @@ The browser's file dialog may call this an "upload". Nothing is uploaded.
 
 The start screen offers a demo song, "Locked and Loaded" by Max Impact, the rock band of the United States Air Force Band. The music is royalty free: [Max Impact Singles](https://www.music.af.mil/USAFBand/Multimedia/Albums/Max-Impact-Singles/).
 
-- **Load the demo song** fetches the MP3 stems from `sample-music/max-impact-locked-and-loaded/` and opens them like a picked folder. This only works when the page is hosted (over http), not when opened from disk.
-- **Download the stems** gets the same stems as `sample-music/max-impact-locked-and-loaded.zip` (58 MB), to unzip and open with **Open stem folder**.
+- **Try demo song now** fetches the MP3 stems from `sample-music/max-impact-locked-and-loaded/` and opens them like a picked folder. This only works when the page is hosted (over http), not when opened from disk.
+- **Download demo stems** gets the same stems as `sample-music/max-impact-locked-and-loaded.zip` (58 MB), to unzip and open with **Open stem folder**.
 
 ## Files
 
@@ -28,8 +28,11 @@ The start screen offers a demo song, "Locked and Loaded" by Max Impact, the rock
 | --- | --- |
 | `index.html` | The app. Markup, styles, script and the guide graphics are all in this one file. |
 | `favicon.ico` | Site icon, 16 to 256 px. Put it next to the page when hosting. |
+| `favicon.svg` | The same icon as a vector, used by browsers that support it. |
 | `favicon.gif` | Static 32×32 version of the same icon. |
 | `sample-music/` | The demo song's MP3 stems and their zip. |
+| `manifest.webmanifest` | Name, icons and preview for home-screen shortcuts and installed copies. |
+| `brand/` | Logos, app icon and preview images. The site uses the files directly in `brand/`; `brand/svg/` and `brand/png/` are for social media and marketing. |
 
 ## Stem folders
 
@@ -72,7 +75,15 @@ Artist - Song Title/
 **Saved settings**
 - **Save settings** stores the current song's mix: volume, pan, mute, solo, track names, play range, repeat and tempo corrections.
 - When you open the same song again, the app asks whether to use the saved settings or the defaults.
+- Clicking the STEM◆MIXER logo goes back to the start. If the mix has unsaved changes, it first asks whether to save them. Reloading or closing the tab with unsaved changes shows the browser's own "Leave site?" question.
 - Settings live in a browser cookie when the page is hosted, and in `localStorage` when it is opened as a local file. They are tied to that browser on that computer.
+
+**Themes**
+- The default theme is flat, with a periwinkle accent and pastel track colours. It has a light and a dark mode.
+- It follows the device's light or dark setting until you press the **Light** / **Dark** button next to **Guide**. From then on, that browser remembers your choice.
+- **Classic theme**, the switch at the bottom right of the page, brings back the original look. The switch happens in place, so an open song keeps playing with its mix, and that browser remembers the choice.
+- The picture in **Guide** matches the theme in use: classic, light or dark.
+- Themes change colours only. Every control, the layout and the waveforms work the same in both.
 
 **Built-in help**
 - **Guide**: an annotated picture of the interface with ten numbered tips.
@@ -110,9 +121,30 @@ One person can do steps 1 to 4 for the whole band. Everyone else only needs the 
 
 Use audio you have the right to use. Downloading and sharing copyrighted recordings can breach a service's terms or copyright law, depending on where you are.
 
+## Brand files
+
+The wordmark is drawn as shapes, not typed in a font, so it looks the same everywhere and needs no font licence.
+
+| Files | Use |
+| --- | --- |
+| `svg/stem-mixer-wordmark-for-dark-bg.svg`, `…-for-light-bg.svg`, `…-white.svg`, `…-black.svg` | The STEM◆MIXER wordmark, vector, transparent background. PNG copies at 1200 and 2400 px wide are in `png/`. |
+| `svg/stem-mixer-app-icon.svg`, `png/stem-mixer-app-icon-1024.png`, `png/stem-mixer-app-icon-1024@3x.png` (3072 px) | App icon, square with no transparency, as app stores expect. The store rounds the corners. |
+| `svg/stem-mixer-app-icon-rounded.svg`, `png/stem-mixer-app-icon-rounded-1024.png` | The same icon with rounded corners, for places that show it as is. |
+| `svg/stem-mixer-symbol-transparent.svg` | The icon's lanes and playhead without the tile. |
+| `svg/stem-mixer-favicon.svg` | Simplified icon for small sizes (browser tabs, 16 to 64 px). |
+| `png/social-square-1080-dark.png`, `png/social-square-1080-light.png` | Square posts (1080 × 1080). |
+| `png/social-avatar-400.png` | Profile picture (400 × 400). |
+| `png/social-wide-1200x630-dark.png`, `png/social-wide-1200x630-light.png` | Link and post images (1200 × 630). |
+| `png/social-header-1500x500.png` | X / Twitter header. |
+| `png/social-banner-1584x396.png` | LinkedIn banner. |
+| `png/social-16x9-1920x1080.png` | Slides, video and other 16:9 uses. |
+| `png/site-preview-1200x630.png`, `png/site-preview-2400x1260.png` | The app playing the demo song. The site's link preview uses the 1200 × 630 copy in `brand/`. |
+
 ## Hosting
 
-Copy `index.html`, `favicon.ico`, `favicon.gif` and the `sample-music/` folder to any static host, keeping them side by side.
+Copy `index.html`, `favicon.ico`, `favicon.svg`, `favicon.gif`, `manifest.webmanifest` and the `sample-music/` and `brand/` folders to any static host, keeping them side by side.
+
+The live site is https://stem-mixer.app/. Link previews (in messages and social posts) need full addresses, so the `og:url`, `og:image`, `twitter:image` and `canonical` tags in `index.html` point there. Update them if the site moves.
 
 The host only ever serves the page, its icons and the demo song. Visitors' audio files are read locally in their own browser and are not sent to the host.
 
