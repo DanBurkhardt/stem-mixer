@@ -1,5 +1,9 @@
 # Stem Mixer
 
+**Try it live: [stem-mixer.app](https://stem-mixer.app)**, free and private, with a demo song ready to play.
+
+[![Stem Mixer playing a song: eight coloured tracks with waveforms, a highlighted play range and the transport controls](brand/png/site-preview-2400x1260.png)](https://stem-mixer.app)
+
 A single-file web app for practicing along with song stems. Open a folder of stems, and every audio file becomes a track with its own volume, pan, mute and solo. Mute your own part and play along.
 
 It was built for a cover band that splits songs with StemRoller and wanted something quicker than loading every song into GarageBand or Logic.
