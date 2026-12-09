@@ -15,6 +15,13 @@ It was built for a cover band that splits songs with StemRoller and wanted somet
 
 The browser's file dialog may call this an "upload". Nothing is uploaded.
 
+## Demo song
+
+The start screen offers a demo song, "Locked and Loaded" by Max Impact, the rock band of the United States Air Force Band. The music is royalty free: [Max Impact Singles](https://www.music.af.mil/USAFBand/Multimedia/Albums/Max-Impact-Singles/).
+
+- **Load the demo song** fetches the MP3 stems from `sample-music/max-impact-locked-and-loaded/` and opens them like a picked folder. This only works when the page is hosted (over http), not when opened from disk.
+- **Download the stems** gets the same stems as `sample-music/max-impact-locked-and-loaded.zip` (58 MB), to unzip and open with **Open stem folder**.
+
 ## Files
 
 | File | Purpose |
@@ -22,6 +29,7 @@ The browser's file dialog may call this an "upload". Nothing is uploaded.
 | `index.html` | The app. Markup, styles, script and the guide graphics are all in this one file. |
 | `favicon.ico` | Site icon, 16 to 256 px. Put it next to the page when hosting. |
 | `favicon.gif` | Static 32×32 version of the same icon. |
+| `sample-music/` | The demo song's MP3 stems and their zip. |
 
 ## Stem folders
 
@@ -104,9 +112,9 @@ Use audio you have the right to use. Downloading and sharing copyrighted recordi
 
 ## Hosting
 
-Copy `index.html` and `favicon.ico` to any static host. Rename the page to `index.html` if you want it at the site root.
+Copy `index.html`, `favicon.ico`, `favicon.gif` and the `sample-music/` folder to any static host, keeping them side by side.
 
-The host only ever serves the page. Visitors' audio files are read locally in their own browser and are not sent to the host.
+The host only ever serves the page, its icons and the demo song. Visitors' audio files are read locally in their own browser and are not sent to the host.
 
 ## How it works inside
 

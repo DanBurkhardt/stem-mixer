@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stem Mixer</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.gif" type="image/gif">
 <!--
   Stem Mixer: a single-file, no-server practice mixer for song stems.
   Open this file in a browser, pick a folder of stems, and mix.
-  No dependencies, no network access, nothing is uploaded anywhere.
+  No dependencies, nothing is uploaded anywhere. The only network requests
+  are the optional demo song, fetched from sample-music/ next to this page.
 -->
 <style>
   :root {
@@ -78,6 +81,13 @@
   .empty .big { height: 46px; padding: 0 26px; font-size: 15px; margin: 18px 0 10px; border-radius: 9px; }
   .empty .alt { background: none; border: 0; color: #b9c9e8; text-decoration: underline; font-size: 12.5px; padding: 4px; }
   .empty .fine { font-size: 12px; color: #a9b4c8; margin-top: 16px; }
+  .demo { max-width: 560px; margin: 26px auto 0; padding: 16px 18px 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: rgba(0,0,0,.25); }
+  .demo h2 { font-size: 15px; margin: 0 0 4px; letter-spacing: .02em; }
+  .demo p { font-size: 13px; margin: 0 auto 6px; }
+  .demo .row { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 10px 0 8px; }
+  .demo .row .btn { text-decoration: none; display: inline-flex; align-items: center; }
+  .demo .credit { font-size: 11.5px; color: #a9b4c8; margin: 4px auto 0; }
+  .demo a { color: #b9c9e8; }
   .empty code { font-family: var(--mono); font-size: 12px; background: rgba(0,0,0,.3); padding: 1px 6px; border-radius: 4px; }
 
   /* song title */
@@ -215,6 +225,9 @@
   .playhead::after { bottom: 0; border-bottom: 12px solid var(--amber); border-top: 0; }
 
   .hints { margin-top: 12px; color: #8793aa; font-size: 11.5px; text-align: center; letter-spacing: .02em; }
+  .sitefoot { margin-top: 28px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); color: #8793aa; font-size: 12px; text-align: center; letter-spacing: .02em; }
+  .sitefoot a { color: #b9c9e8; }
+  .sitefoot a:hover { color: #fff; }
   .hints kbd { font: 600 10.5px var(--mono); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 4px; padding: 1px 5px; color: #c8d2e4; }
 
   /* modal + toast + loading */
@@ -365,6 +378,16 @@
       <button id="btnFiles" class="alt">or select the stem files directly</button>
       <p class="fine">Files are named like <code>Artist - Song - bass.wav</code>; the last part becomes the track name.<br>
       Your browser may ask to confirm an &ldquo;upload&rdquo;. Nothing leaves this computer; the files are only read locally.</p>
+      <div class="demo">
+        <h2>No stems handy? Try the demo song</h2>
+        <p>&ldquo;Locked and Loaded&rdquo; by Max Impact, split into vocals, guitar, bass, drums, piano and more.</p>
+        <div class="row">
+          <button id="btnDemo" class="btn primary">Load the demo song</button>
+          <a class="btn" href="sample-music/max-impact-locked-and-loaded.zip" download>Download the stems (.zip, 58 MB)</a>
+        </div>
+        <p class="credit">Royalty-free music by Max Impact, the rock band of the United States Air Force Band.
+          <a href="https://www.music.af.mil/USAFBand/Multimedia/Albums/Max-Impact-Singles/" target="_blank" rel="noopener">Max Impact Singles at music.af.mil</a></p>
+      </div>
     </div>
 
     <div id="deck" hidden>
@@ -446,6 +469,11 @@
   <div class="hints" id="hints" hidden>
     <kbd>Space</kbd> play / pause &nbsp;&middot;&nbsp; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> skip 5 s &nbsp;&middot;&nbsp; <kbd>Home</kbd> start &nbsp;&middot;&nbsp; <kbd>R</kbd> repeat &nbsp;&middot;&nbsp; <kbd>I</kbd> <kbd>O</kbd> range in / out &nbsp;&middot;&nbsp; click the timeline to jump &nbsp;&middot;&nbsp; click a track name to rename it &nbsp;&middot;&nbsp; double-click a fader or knob to reset
   </div>
+
+  <footer class="sitefoot">
+    Designed in NYC by <a href="https://danb.app" target="_blank" rel="noopener">Dan Burkhardt</a>
+    <a href="https://gigabitelabs.com" target="_blank" rel="noopener">@GigabiteLabs</a>. &copy; 2026
+  </footer>
 </div>
 
 <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
@@ -1102,6 +1130,37 @@ async function handlePicked(fileList, fromFolder) {
   sel.value = idx;
   loadSong(S.library[idx].files, S.library[idx].name);
 }
+/* Demo song: MP3 stems served next to the page, fetched and handed to loadSong like picked files. */
+const DEMO = {
+  name: 'Locked and Loaded-USAF-Band',
+  dir: 'sample-music/max-impact-locked-and-loaded/',
+  stems: ['vocals', 'guitar', 'bass', 'drums', 'piano', 'other', 'instrumental', 'original'],
+};
+async function loadDemo() {
+  pause();
+  const loading = showLoading('Downloading the demo song');
+  const files = [];
+  try {
+    for (let i = 0; i < DEMO.stems.length; i++) {
+      const name = DEMO.name + ' - ' + DEMO.stems[i] + '.mp3';
+      loading.set(i / DEMO.stems.length, 'Fetching ' + DEMO.stems[i].toUpperCase() + '  (' + (i + 1) + ' of ' + DEMO.stems.length + ')');
+      const res = await fetch(DEMO.dir + encodeURIComponent(name));
+      if (!res.ok) throw new Error(res.status);
+      files.push(new File([await res.blob()], name, { type: 'audio/mpeg' }));
+    }
+  } catch (e) {
+    loading.close();
+    toast(location.protocol === 'file:'
+      ? 'The demo needs the page to be hosted (opened over http). Download the stems instead and open the folder.'
+      : 'The demo song could not be downloaded. Check your connection and try again.', 7000);
+    return;
+  }
+  loading.close();
+  S.library = [{ name: DEMO.name, files }];
+  $('songSelWrap').hidden = true;
+  loadSong(files, DEMO.name);
+}
+$('btnDemo').onclick = loadDemo;
 $('btnOpen').onclick = $('btnOpenBig').onclick = () => openPicker($('dirInput'));
 $('btnFiles').onclick = () => openPicker($('fileInput'));
 $('dirInput').onchange = (e) => handlePicked(e.target.files, true);
